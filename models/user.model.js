@@ -143,7 +143,12 @@ const userSchema = new mongoose.Schema({
         type: [String],
         select: false,
         default: []
-    }
+    },
+    // FilesystemOne's starred files: kept so App Base, sharing the users collection, matches its shape.
+    starredFiles: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'File'
+    }]
 }, {
     toJSON: {virtuals: false}, toObject: {virtuals: false}
 });
